@@ -69,64 +69,33 @@ document.querySelectorAll(".ruler-track").forEach((track, i) => {
   track.innerHTML = ticks + ticks;
 });
 
-// Reel: loop only the moments Joshua is on screen.
-// Times are in seconds into the YouTube video. Adjust start/end to trim.
+// Reel: one muted video (media/hero-reel.mp4) that loops on its own.
+// Each entry is the second the clip starts in that video.
 const CLIPS = [
-  { start: 77, end: 83 },   // 1:18
-  { start: 103, end: 110 }, // 1:44 and 1:47
+  { start: 0,  title: "Red vs White" },
+  { start: 19, title: "Heat" },
+  { start: 39, title: "Party Network" },
+  { start: 42, title: "Arcade" },
+  { start: 54, title: "Ko Au — I Am" },
+  { start: 112, title: "Movement Film" },
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
+const reel = document.getElementById("reel-frame");
 const tc = document.getElementById("timecode");
 const clipIndex = document.getElementById("clip-index");
+const clipTitle = document.getElementById("clip-title");
 document.getElementById("clip-count").textContent = "." + pad(CLIPS.length);
 
-let player = null;
-let current = 0;
-let seekedAt = 0;
-
-const playClip = (i) => {
-  current = i % CLIPS.length;
-  seekedAt = Date.now();
-  player.seekTo(CLIPS[current].start, true);
-  // Only nudge play when needed; calling it while playing flashes YouTube's pause icon
-  if (player.getPlayerState() !== YT.PlayerState.PLAYING) player.playVideo();
-  clipIndex.textContent = pad(current + 1) + ".";
-};
-
-// Called by the YouTube IFrame API script once it loads
-window.onYouTubeIframeAPIReady = () => {
-  player = new YT.Player("reel-frame", {
-    events: {
-      onReady: (e) => {
-        e.target.mute();
-        playClip(0);
-        setInterval(() => {
-          const t = player.getCurrentTime() || 0;
-          const s = Math.floor(t);
-          tc.textContent = `00:${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
-          if (Date.now() - seekedAt < 1000) return;
-          const clip = CLIPS[current];
-          if (t >= clip.end || t < clip.start - 1) playClip(current + 1);
-        }, 200);
-      },
-      onStateChange: (e) => {
-        if (e.data === YT.PlayerState.ENDED) playClip(current + 1);
-      },
-    },
-  });
-};
-
-// Sound toggle
-(() => {
-  const btn = document.querySelector(".l-sound");
-  const label = btn.querySelector("span");
-  btn.addEventListener("click", () => {
-    if (!player) return;
-    const on = btn.getAttribute("aria-pressed") !== "true";
-    if (on) { player.unMute(); player.setVolume(80); player.playVideo(); }
-    else player.mute();
-    btn.setAttribute("aria-pressed", String(on));
-    label.textContent = on ? "Mute" : "Play with sound";
-  });
-})();
+reel.addEventListener("timeupdate", () => {
+  const t = reel.currentTime || 0;
+  const s = Math.floor(t);
+  tc.textContent = `00:${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+  let i = 0;
+  while (i + 1 < CLIPS.length && t >= CLIPS[i + 1].start) i++;
+  clipIndex.textContent = pad(i + 1) + ".";
+  clipTitle.textContent = CLIPS[i].title;
+});
+// Some browsers block autoplay until muted is set in script
+reel.muted = true;
+reel.play().catch(() => {});

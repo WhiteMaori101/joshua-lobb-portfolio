@@ -7,10 +7,8 @@
   <meta name="description" content="Joshua Lobb is an actor from Aotearoa New Zealand working across screen and stage.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://www.youtube-nocookie.com">
-  <link rel="preconnect" href="https://www.youtube.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-11-06b">
+  <link rel="stylesheet" href="styles.css?v=2026-11-27">
   <script>
     // Show the intro counter on the first visit only
     try { if (localStorage.getItem("introSeen")) document.documentElement.classList.add("seen"); } catch (e) {}
@@ -25,12 +23,7 @@
   <!-- Landing: full-bleed reel -->
   <section class="landing" id="reel" aria-label="Showreel">
     <div class="landing-video" aria-hidden="true">
-      <iframe
-        id="reel-frame"
-        src="https://www.youtube-nocookie.com/embed/N029mcxC5og?autoplay=1&mute=1&start=77&controls=0&modestbranding=1&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1"
-        title="Our Heritage. (Stirling Sports)"
-        allow="autoplay; encrypted-media; picture-in-picture"
-        tabindex="-1"></iframe>
+      <video id="reel-frame" src="media/hero-reel.mp4" autoplay muted loop playsinline preload="auto" tabindex="-1"></video>
     </div>
     <div class="landing-shade" aria-hidden="true"></div>
 
@@ -47,17 +40,16 @@
 
     <div class="l-stage">
       <div class="l-row mono">
-        <span>Commercial</span>
+        <span>Showreel</span>
         <span>Screen &amp; Stage</span>
       </div>
       <div class="l-frame">
         <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i>
-        <button class="l-sound mono" type="button" aria-pressed="false">&bull; <span>Play with sound</span></button>
       </div>
       <div class="l-row mono">
         <span id="clip-index">01.</span>
-        <span>Stirling Sports &mdash; Our Heritage</span>
-        <span id="clip-count">.02</span>
+        <span id="clip-title">Red vs White</span>
+        <span id="clip-count">.07</span>
       </div>
     </div>
 
@@ -67,7 +59,6 @@
     </h1>
 
     <span class="l-corner l-bl mono">&copy; 2026</span>
-    <a class="l-corner l-bm mono" href="https://youtu.be/N029mcxC5og?t=78" target="_blank" rel="noopener">Watch on YouTube</a>
     <a class="l-corner l-scroll mono" href="#top">Scroll</a>
     <span class="l-corner l-br mono" id="timecode">00:00:00</span>
   </section>
@@ -254,7 +245,6 @@
     <span class="muted">© 2026 Joshua Lobb</span>
   </footer>
 
-  <script src="script.js?v=2026-11-06b"></script>
-  <script src="https://www.youtube.com/iframe_api" async></script>
+  <script src="script.js?v=2026-11-27"></script>
 </body>
 </html>
