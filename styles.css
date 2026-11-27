@@ -130,7 +130,10 @@ a:hover { color: var(--muted); }
 .about { display: grid; gap: 20px; max-width: 60ch; }
 .lead { font-family: var(--serif); font-size: clamp(20px, 2vw, 28px); line-height: 1.2; letter-spacing: -0.02em; }
 
-.details { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 24px; }
+.details { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 40px; }
+@media (max-width: 800px) {
+  .details { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+}
 .details dd { margin-top: 4px; }
 
 /* Closing */
