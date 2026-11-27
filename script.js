@@ -32,6 +32,27 @@ const videoIO = new IntersectionObserver(
 );
 document.querySelectorAll(".lazy-video").forEach((v) => videoIO.observe(v));
 
+// Self tapes: stay paused until clicked, then play with sound and show the
+// player controls. Starting one tape pauses the other.
+document.querySelectorAll(".tape").forEach((tile) => {
+  const v = tile.querySelector("video");
+  const btn = tile.querySelector(".tape-play");
+  if (!v.getAttribute("src")) {
+    btn.disabled = true;
+    btn.querySelector("span").textContent = "Coming soon";
+    return;
+  }
+  btn.addEventListener("click", () => {
+    v.muted = false;
+    v.controls = true;
+    v.play().catch(() => {});
+  });
+  v.addEventListener("play", () => {
+    tile.classList.add("playing");
+    document.querySelectorAll(".tape video").forEach((o) => { if (o !== v) o.pause(); });
+  });
+});
+
 // ------------------------------------------------------------------
 // Landing reel
 // ------------------------------------------------------------------
@@ -70,14 +91,42 @@ document.querySelectorAll(".ruler-track").forEach((track, i) => {
 });
 
 // Reel: one muted video (media/hero-reel.mp4) that loops on its own.
-// Each entry is the second the clip starts in that video.
+// Each entry is the second a shot starts in that video, and its film.
 const CLIPS = [
-  { start: 0,  title: "Red vs White" },
-  { start: 19, title: "Heat" },
-  { start: 39, title: "Party Network" },
-  { start: 42, title: "Arcade" },
-  { start: 54, title: "Ko Au — I Am" },
-  { start: 112, title: "Movement Film" },
+  { start: 0.0, title: "Ko Au — I Am" },
+  { start: 2.0, title: "Red vs White" },
+  { start: 3.5, title: "Heat" },
+  { start: 5.5, title: "Movement Film" },
+  { start: 6.4, title: "Arcade" },
+  { start: 8.2, title: "Red vs White" },
+  { start: 9.7, title: "Ko Au — I Am" },
+  { start: 11.2, title: "Party Network" },
+  { start: 12.7, title: "Arcade" },
+  { start: 14.7, title: "Heat" },
+  { start: 16.7, title: "Ko Au — I Am" },
+  { start: 18.2, title: "Red vs White" },
+  { start: 19.7, title: "Movement Film" },
+  { start: 21.0, title: "The Final Verdict" },
+  { start: 21.7, title: "Arcade" },
+  { start: 25.2, title: "Ko Au — I Am" },
+  { start: 27.0, title: "Red vs White" },
+  { start: 28.5, title: "Movement Film" },
+  { start: 29.45, title: "Heat" },
+  { start: 30.95, title: "Arcade" },
+  { start: 32.45, title: "Ko Au — I Am" },
+  { start: 36.15, title: "Red vs White" },
+  { start: 38.65, title: "Movement Film" },
+  { start: 39.8, title: "Red vs White" },
+  { start: 41.3, title: "Arcade" },
+  { start: 43.3, title: "Ko Au — I Am" },
+  { start: 45.1, title: "Red vs White" },
+  { start: 47.1, title: "Heat" },
+  { start: 49.1, title: "Movement Film" },
+  { start: 50.6, title: "Arcade" },
+  { start: 52.1, title: "Ko Au — I Am" },
+  { start: 53.6, title: "Arcade" },
+  { start: 55.1, title: "Movement Film" },
+  { start: 56.5, title: "Ko Au — I Am" },
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
