@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-11-27l">
+  <link rel="stylesheet" href="styles.css?v=2026-11-30a">
   <script>
     // Show the intro counter on the first visit only
     try { if (localStorage.getItem("introSeen")) document.documentElement.classList.add("seen"); } catch (e) {}
@@ -107,7 +107,7 @@
           <p class="caption"><span>Self tape 01</span><span class="muted">Title to come</span></p>
         </article>
         <article class="card reveal" style="--tile:#1f1f1f">
-          <div class="tile tile-poster tape"><span class="tile-kind mono">Self tape</span><span class="tile-no mono">02</span><video preload="metadata" playsinline></video><button class="tape-play" type="button" aria-label="Play self tape 02"><span class="mono">Play</span></button></div>
+          <div class="tile tile-poster tape"><span class="tile-kind mono">Self tape</span><span class="tile-no mono">02</span><video src="media/selftape2.mp4" preload="metadata" playsinline></video><button class="tape-play" type="button" aria-label="Play self tape 02"><span class="mono">Play</span></button></div>
           <p class="caption"><span>Self tape 02</span><span class="muted">Title to come</span></p>
         </article>
       </div>
@@ -139,26 +139,27 @@
         <h2 class="label">Theatre</h2>
         <span class="label muted">2019 — 26</span>
       </header>
-      <div class="cards">
-        <article class="card reveal" style="--tile:#3e2338">
-          <div class="tile"><span class="tile-kind mono">Theatre</span><span class="tile-no mono">01</span><span class="tile-title serif">The Lion, the Witch <em>and the Wardrobe</em></span></div>
+      <!-- Theatre: portrait photos three across, landscape photos two across, so no photo is shown larger than its real detail -->
+      <div class="cards cards-theatre">
+        <article class="card card-tall reveal" style="--tile:#3e2338">
+          <div class="tile tile-poster"><span class="tile-kind mono">Theatre</span><span class="tile-no mono">01</span><img src="assets/theatre/lion-witch-wardrobe.jpg" alt="Production photo from The Lion, the Witch and the Wardrobe" width="848" height="1800" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
           <p class="caption"><span>The Lion, the Witch and the Wardrobe</span><span class="muted">Dir. Aimee Goddard</span></p>
         </article>
-        <article class="card reveal" style="--tile:#8a2a1c">
-          <div class="tile"><span class="tile-kind mono">Musical</span><span class="tile-no mono">02</span><span class="tile-title serif"><em>Grease</em></span></div>
+        <article class="card card-tall reveal" style="--tile:#8a2a1c">
+          <div class="tile tile-poster"><span class="tile-kind mono">Musical</span><span class="tile-no mono">02</span><img src="assets/theatre/grease.jpg" alt="Backstage photo of Joshua Lobb in costume for Grease" width="1364" height="2048" loading="lazy" decoding="async"></div>
           <p class="caption"><span>Grease</span><span class="muted">Dir. James Packman</span></p>
         </article>
-        <article class="card reveal" style="--tile:#1c2f45">
-          <div class="tile"><span class="tile-kind mono">Musical</span><span class="tile-no mono">03</span><span class="tile-title serif">Jersey <em>Boys</em></span></div>
+        <article class="card card-tall reveal" style="--tile:#24402c">
+          <div class="tile tile-poster"><span class="tile-kind mono">Theatre</span><span class="tile-no mono">03</span><img src="assets/theatre/midsummer-nights-dream.jpg" alt="Curtain call from A Midsummer Night’s Dream" width="1012" height="1800" loading="lazy" decoding="async" style="object-position:50% 70%"></div>
+          <p class="caption"><span>A Midsummer Night’s Dream</span><span class="muted">Dir. Ruth Dudding</span></p>
+        </article>
+        <article class="card card-wide reveal" style="--tile:#1c2f45">
+          <div class="tile tile-poster"><span class="tile-kind mono">Musical</span><span class="tile-no mono">04</span><img src="assets/theatre/jersey-boys.jpg" alt="Newspaper photo of the Jersey Boys lead cast in red jackets" width="1800" height="1494" loading="lazy" decoding="async"></div>
           <p class="caption"><span>Jersey Boys</span><span class="muted">Dir. Danielle Siata</span></p>
         </article>
-        <article class="card reveal" style="--tile:#2e2a26">
-          <div class="tile"><span class="tile-kind mono">Theatre</span><span class="tile-no mono">04</span><span class="tile-title serif">The <em>Crucible</em></span></div>
+        <article class="card card-wide reveal" style="--tile:#2e2a26">
+          <div class="tile tile-poster"><span class="tile-kind mono">Theatre</span><span class="tile-no mono">05</span><img src="assets/theatre/the-crucible.jpg" alt="Cast photo from The Crucible" width="1600" height="1199" loading="lazy" decoding="async"></div>
           <p class="caption"><span>The Crucible</span><span class="muted">Dir. Hera Dunleavy</span></p>
-        </article>
-        <article class="card reveal" style="--tile:#24402c">
-          <div class="tile"><span class="tile-kind mono">Theatre</span><span class="tile-no mono">05</span><span class="tile-title serif">A Midsummer <em>Night’s Dream</em></span></div>
-          <p class="caption"><span>A Midsummer Night’s Dream</span><span class="muted">Dir. Ruth Dudding</span></p>
         </article>
       </div>
 

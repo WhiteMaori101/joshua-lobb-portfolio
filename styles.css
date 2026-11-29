@@ -516,3 +516,18 @@ a:hover { color: var(--muted); }
   .cards-portrait { grid-template-columns: 1fr 1fr; column-gap: 16px; }
 }
 
+
+/* Theatre: six-column grid. Portrait photos span 2 (three across),
+   landscape photos span 3 (two across). Each tile keeps a shape close to
+   its photo, so the photo is cropped as little as possible. */
+.cards-theatre { grid-template-columns: repeat(6, 1fr); column-gap: 24px; }
+.cards-theatre .card-tall { grid-column: span 2; }
+.cards-theatre .card-wide { grid-column: span 3; }
+.cards-theatre .card-tall .tile { aspect-ratio: 2 / 3; }
+.cards-theatre .card-wide .tile { aspect-ratio: 4 / 3; }
+.cards-theatre .caption { grid-template-columns: 1fr; gap: 2px; }
+@media (max-width: 800px) {
+  .cards-theatre { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+  .cards-theatre .card-tall { grid-column: span 1; }
+  .cards-theatre .card-wide { grid-column: 1 / -1; }
+}
